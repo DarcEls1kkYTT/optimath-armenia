@@ -1,1 +1,1030 @@
-/* Այստեղ տեղադրիր քո ամբողջ CSS կոդը։ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --blue: #398fc9;
+  --blue-dark: #285e83;
+  --blue-light: #e0f2ff;
+  --gold: #e8bd62;
+  --text: #29445a;
+  --muted: #667f92;
+  --glass: rgba(255,255,255,.76);
+  --border: rgba(117,175,215,.28);
+  --shadow: 0 12px 35px rgba(54,112,153,.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: 'Noto Sans Armenian', Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 12%, #dff2ff 0, transparent 30%),
+    radial-gradient(circle at 90% 38%, #e5f4ff 0, transparent 30%),
+    linear-gradient(145deg, #f9fcff, #edf7ff 55%, #f9fcff);
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 76px;
+  padding: 9px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(255,255,255,.86);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 5px 24px rgba(40,95,135,.06);
+}
+
+.brand, .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue-dark);
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.site-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.site-header nav a {
+  color: #435e73;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+  color: var(--blue);
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 12px;
+  background: white;
+  color: var(--blue-dark);
+  font-size: 24px;
+}
+
+/* Գլխավոր էջ */
+
+.hero {
+  min-height: 490px;
+  padding: 75px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 45%, rgba(121,202,255,.32), transparent 30%),
+    linear-gradient(120deg, #e5f4ff, #f8fcff 65%, #d9efff);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+  max-width: 720px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: #478fbe;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 4vw, 49px);
+  line-height: 1.3;
+  color: #285b80;
+  margin: 17px 0;
+}
+
+.hero-content > p:not(.hero-motto) {
+  max-width: 620px;
+  color: #587086;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 23px;
+  background: linear-gradient(120deg, #f4d58a, #e8b950);
+  color: #57451f;
+  font-weight: 800;
+  box-shadow: 0 7px 20px rgba(210,163,64,.2);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(210,163,64,.28);
+}
+
+.hero-motto {
+  margin-top: 25px;
+  color: #71869a;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Շարժվող մաթեմատիկական տարրեր */
+
+.hero-animation {
+  min-height: 330px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 35px;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.9), rgba(215,239,255,.5) 70%);
+  box-shadow: inset 0 1px 0 white, var(--shadow);
+}
+
+.number-display {
+  width: 65%;
+  min-height: 155px;
+  padding: 22px 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 24px;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 12px 35px rgba(45,117,164,.12);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.number-label, .number-caption {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.number-display strong {
+  color: var(--blue);
+  font-size: clamp(25px, 3vw, 39px);
+  font-family: Georgia, serif;
+}
+
+.floating-formula {
+  position: absolute;
+  z-index: 1;
+  color: rgba(44,126,181,.48);
+  font-size: 25px;
+  font-weight: 800;
+  animation: floatFormula 7s ease-in-out infinite alternate;
+}
+
+.formula-a { top: 12%; left: 10%; animation-delay: 0s; }
+.formula-b { top: 18%; right: 12%; animation-delay: 1s; }
+.formula-c { bottom: 14%; left: 9%; animation-delay: 2s; }
+.formula-d { bottom: 12%; right: 9%; animation-delay: 1.5s; }
+.formula-e { top: 48%; left: 3%; animation-delay: 2.5s; }
+.formula-f { top: 48%; right: 4%; animation-delay: .5s; }
+
+@keyframes floatFormula {
+  0% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-17px) rotate(5deg); }
+  100% { transform: translateY(10px) rotate(-3deg); }
+}
+
+.animation-orbit {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border: 1px solid rgba(71,157,211,.18);
+  border-radius: 50%;
+  animation: orbitSpin 18s linear infinite;
+}
+
+.orbit-one {
+  width: 290px;
+  height: 290px;
+}
+
+.orbit-two {
+  width: 220px;
+  height: 220px;
+  animation-direction: reverse;
+  animation-duration: 14s;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Ներածական քարտեր */
+
+.intro-strip {
+  max-width: 1150px;
+  margin: -1px auto 0;
+  padding: 24px 5%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.intro-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 17px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.intro-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e0f2ff;
+  color: #3789bd;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.intro-item strong {
+  color: #315f83;
+  font-size: 13px;
+}
+
+.intro-item p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Ընդհանուր բաժիններ */
+
+.section {
+  padding: 75px 7%;
+}
+
+.section-heading {
+  max-width: 850px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  color: #2b5d83;
+  font-size: clamp(27px, 3.5vw, 37px);
+  line-height: 1.35;
+  margin: 7px 0 10px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Դասեր */
+
+.lesson-list {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  gap: 15px;
+}
+
+.lesson-card {
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.95);
+  outline: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(15px);
+}
+
+.lesson-card summary {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 20px;
+  color: #315f83;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lesson-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.lesson-card summary::after {
+  content: "⌄";
+  margin-left: auto;
+  color: var(--blue);
+  font-size: 25px;
+  transition: transform .2s;
+}
+
+.lesson-card details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.lesson-number {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e0f1ff;
+  color: #287db7;
+  font-size: 13px;
+}
+
+.lesson-content {
+  padding: 12px 25px 25px;
+  border-top: 1px solid var(--border);
+}
+
+.lesson-content h3 {
+  color: #2b628e;
+  margin: 15px 0 8px;
+}
+
+.lesson-content h4 {
+  color: #3b719a;
+  margin: 16px 0 6px;
+}
+
+.lesson-content p, .lesson-content li {
+  color: #526b80;
+  margin: 9px 0;
+}
+
+.lesson-content ul {
+  padding-left: 22px;
+}
+
+.formula-box, .example-box {
+  margin: 15px 0;
+  padding: 15px 18px;
+  border-radius: 13px;
+}
+
+.formula-box {
+  background: rgba(220,241,255,.8);
+  color: #245e91;
+  line-height: 2;
+  font-size: 17px;
+  border-left: 4px solid #69b8e8;
+}
+
+.example-box {
+  background: rgba(255,247,225,.82);
+  border-left: 4px solid var(--gold);
+  color: #6b5b38;
+}
+
+.task-box {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid rgba(106,175,218,.25);
+  border-radius: 16px;
+  background: rgba(236,247,255,.85);
+}
+
+.task-box h4 {
+  margin-top: 0;
+  color: #2d6e9e;
+}
+
+.answer-input {
+  width: 100%;
+  min-height: 45px;
+  margin: 8px 0 12px;
+  padding: 10px 13px;
+  border: 1px solid #c9dfef;
+  border-radius: 10px;
+  background: rgba(255,255,255,.9);
+  color: var(--text);
+  outline: none;
+}
+
+.answer-input:focus {
+  border-color: #69b8e8;
+  box-shadow: 0 0 0 3px rgba(105,184,232,.15);
+}
+
+.check-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 17px;
+  background: #5ba5d8;
+  color: white;
+  font-weight: 700;
+  transition: background .2s;
+}
+
+.check-button:hover {
+  background: #327fb4;
+}
+
+.feedback {
+  min-height: 24px;
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.feedback.correct { color: #23834f; }
+.feedback.incorrect { color: #c45d4b; }
+
+/* Գրաֆիկների լաբորատորիա */
+
+.graph-section {
+  background: linear-gradient(135deg, rgba(217,239,255,.75), rgba(244,250,255,.8));
+}
+
+.graph-panel {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 25px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 20px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(15px);
+}
+
+.graph-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.graph-tools label {
+  color: #3a6f94;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.graph-tools select,
+.graph-tools input {
+  width: 100%;
+  min-height: 47px;
+  margin: 8px 0 17px;
+  padding: 10px 13px;
+  border: 1px solid #c9dfef;
+  border-radius: 10px;
+  background: rgba(255,255,255,.94);
+  color: var(--text);
+  outline: none;
+}
+
+.graph-tools select:focus,
+.graph-tools input:focus {
+  border-color: #69b8e8;
+  box-shadow: 0 0 0 3px rgba(105,184,232,.15);
+}
+
+.graph-message {
+  color: #397ca8;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.input-hint {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.graph-display {
+  min-width: 0;
+  min-height: 370px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: rgba(255,255,255,.88);
+}
+
+#functionCanvas {
+  display: block;
+  width: 100%;
+  height: 350px;
+}
+
+/* Հետազոտություն */
+
+.research-panel {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 20px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(15px);
+}
+
+.research-text p,
+.research-text li {
+  color: #526b80;
+  margin-bottom: 12px;
+}
+
+.research-text h3 {
+  color: #326c96;
+  margin: 18px 0 10px;
+}
+
+.research-text ul {
+  padding-left: 22px;
+}
+
+.quote {
+  display: block;
+  color: #9a762b;
+  margin-top: 18px;
+}
+
+/* Նախագծեր */
+
+.projects-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 20px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 17px 38px rgba(55,112,155,.15);
+}
+
+.project-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: #e1f2ff;
+  font-size: 32px;
+}
+
+.project-card h3 {
+  color: #315f83;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 13px;
+  flex: 1;
+}
+
+.project-card > a {
+  color: #287db7;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.qr-code {
+  min-height: 110px;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.qr-code img, .qr-code canvas {
+  max-width: 100px;
+  height: auto;
+}
+
+/* Մեր մասին */
+
+.about-panel {
+  max-width: 1000px;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 20px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  color: #536e83;
+}
+
+.about-panel p {
+  margin-bottom: 15px;
+}
+
+.about-panel strong {
+  color: #9a762b;
+}
+
+.subheading {
+  margin: 38px 0 22px;
+  text-align: center;
+  color: #315f83;
+  font-size: 25px;
+}
+
+.team-grid {
+  max-width: 850px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.team-card {
+  min-width: 0;
+  padding: 14px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 18px;
+  background: rgba(255,255,255,.8);
+  box-shadow: var(--shadow);
+}
+
+.team-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 13px;
+  display: block;
+}
+
+.team-card h3 {
+  color: #315f83;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.team-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.school-panel {
+  max-width: 1050px;
+  margin: 35px auto 0;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 25px;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 20px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+
+.school-panel h2 {
+  color: #315f83;
+  font-size: 22px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.school-panel p {
+  color: #586f82;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.school-image {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.school-address {
+  margin-top: 12px;
+  color: #63798d;
+  font-size: 12px;
+}
+
+.map-button {
+  margin-top: 10px;
+}
+
+/* Ստորին հատված */
+
+.site-footer {
+  margin-top: 30px;
+  padding: 28px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: rgba(222,241,255,.9);
+  border-top: 1px solid var(--border);
+  color: #557087;
+  font-size: 12px;
+}
+
+.footer-brand {
+  font-size: 19px;
+}
+
+.footer-brand .site-logo {
+  width: 42px;
+  height: 42px;
+}
+
+/* Հեռախոսների հարմարեցում */
+
+@media (max-width: 1000px) {
+  .site-header nav {
+    gap: 9px;
+  }
+
+  .site-header nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  .site-header {
+    min-height: 65px;
+    padding: 7px 4%;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .site-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .site-header nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+  }
+
+  .site-header nav.open {
+    display: flex;
+  }
+
+  .site-header nav a {
+    padding: 10px 8px;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero {
+    min-height: unset;
+    padding: 48px 6%;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero h1 {
+    font-size: 31px;
+  }
+
+  .hero-animation {
+    min-height: 260px;
+  }
+
+  .number-display {
+    width: 70%;
+  }
+
+  .intro-strip {
+    grid-template-columns: 1fr;
+    padding: 20px 5%;
+  }
+
+  .section {
+    padding: 52px 5%;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  .lesson-card summary {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .lesson-content {
+    padding: 10px 15px 20px;
+  }
+
+  .graph-panel {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .graph-display {
+    min-height: 280px;
+  }
+
+  #functionCanvas {
+    height: 260px;
+  }
+
+  .research-panel {
+    padding: 20px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 20px;
+  }
+
+  .team-grid {
+    gap: 9px;
+  }
+
+  .team-card {
+    padding: 8px;
+  }
+
+  .team-card img {
+    height: 125px;
+  }
+
+  .team-card h3 {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .team-card p {
+    font-size: 10px;
+  }
+
+  .school-panel {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .school-panel h2 {
+    font-size: 19px;
+  }
+
+  .school-image {
+    max-height: 260px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .team-grid {
+    gap: 6px;
+  }
+
+  .team-card {
+    padding: 6px;
+  }
+
+  .team-card img {
+    height: 100px;
+  }
+
+  .team-card h3 {
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .floating-formula {
+    font-size: 20px;
+  }
+}
+
+/* Շարժման նվազեցման կարգավորում */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
