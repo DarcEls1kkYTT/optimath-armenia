@@ -3,12 +3,719 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OPTIMATH</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#eaf5ff">
+  <meta name="description" content="OPTIMATH՝ մաթեմատիկական գիտելիքներ, ֆունկցիաների գրաֆիկներ և տրանսպորտային լոգիստիկայի հետազոտություն։">
+  <title>OPTIMATH | Մաթեմատիկա և լոգիստիկա</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
 </head>
+
 <body>
 
-  <!-- Այստեղ տեղադրիր ամբողջ HTML բովանդակությունը։ -->
+<header class="site-header">
+  <a class="brand" href="#home">
+    <img class="site-logo"
+      src="https://i.postimg.cc/15DcYCdn/3A9AC779-F11E-42FB-854B-4973D66DD160.png"
+      alt="OPTIMATH լոգոն">
+    <span>OPTIMATH</span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Բացել ցանկը">☰</button>
+
+  <nav id="mainNav">
+    <a href="#home">Գլխավոր</a>
+    <a href="#lessons">Մաթեմատիկական դասեր</a>
+    <a href="#graph-lab">Գրաֆիկների լաբորատորիա</a>
+    <a href="#research">Ճանապարհների օպտիմալացում</a>
+    <a href="#projects">Նախագծեր</a>
+    <a href="#about">Մեր մասին</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ԳԼԽԱՎՈՐ ԷՋ -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">ՄԱԹԵՄԱՏԻԿԱ • ՀԵՏԱԶՈՏՈՒԹՅՈՒՆ • ՆՈՐԱՐԱՐՈՒԹՅՈՒՆ</span>
+
+    <h1>Օպտիմալացման խնդիրներ և տրանսպորտային լոգիստիկա</h1>
+
+    <p>
+      Բացահայտենք, թե ինչպես կարող են մաթեմատիկական գիտելիքները,
+      տրամաբանական մտածողությունն ու ճշգրիտ հաշվարկները
+      նպաստել իրական խնդիրների լուծմանը։
+    </p>
+
+    <a class="primary-button" href="#lessons">
+      Սկսել ուսումնասիրությունը <span>→</span>
+    </a>
+
+    <p class="hero-motto">
+      «Հաշվարկում ենք այսօր՝ կառուցելու համար վաղվա խելացի քաղաքը»։
+    </p>
+  </div>
+
+  <div class="hero-animation" aria-hidden="true">
+    <span class="floating-formula formula-a">y = x²</span>
+    <span class="floating-formula formula-b">√x</span>
+    <span class="floating-formula formula-c">∑ aᵢ</span>
+    <span class="floating-formula formula-d">π ≈ 3.14</span>
+    <span class="floating-formula formula-e">f(x)</span>
+    <span class="floating-formula formula-f">|x|</span>
+
+    <div class="animation-orbit orbit-one"></div>
+    <div class="animation-orbit orbit-two"></div>
+
+    <div class="number-display">
+      <span class="number-label">Մաթեմատիկան ամենուր է</span>
+      <strong id="animatedNumber">1 + 1 = 2</strong>
+      <span class="number-caption">Մտածիր • Հաշվիր • Բացահայտիր</span>
+    </div>
+  </div>
+</section>
+
+<!-- ԿԱՅՔԻ ՆՊԱՏԱԿԸ -->
+<section class="intro-strip">
+  <div class="intro-item">
+    <span class="intro-icon">∑</span>
+    <div>
+      <strong>Մաթեմատիկական գիտելիք</strong>
+      <p>Տեսություն, բանաձևեր և օրինակներ</p>
+    </div>
+  </div>
+  <div class="intro-item">
+    <span class="intro-icon">ƒ(x)</span>
+    <div>
+      <strong>Գործնական ուսումնասիրություն</strong>
+      <p>Ֆունկցիաներ և գրաֆիկներ</p>
+    </div>
+  </div>
+  <div class="intro-item">
+    <span class="intro-icon">↗</span>
+    <div>
+      <strong>Իրական խնդիրների լուծում</strong>
+      <p>Երթուղիներ և օպտիմալացում</p>
+    </div>
+  </div>
+</section>
+
+<!-- ՄԱԹԵՄԱՏԻԿԱԿԱՆ ԴԱՍԵՐ -->
+<section id="lessons" class="section">
+  <div class="section-heading">
+    <span class="eyebrow">ԳԻՏԵԼԻՔԻ ՀԱՄԱԿԱՐԳ</span>
+    <h2>Մաթեմատիկական դասեր</h2>
+    <p>
+      Ուսումնասիրիր թեմաները հերթականությամբ։ Յուրաքանչյուր դասում
+      ներկայացված են տեսությունը, բանաձևերը, լուծված օրինակները և
+      ինքնուրույն առաջադրանքները։
+    </p>
+  </div>
+
+  <div class="lesson-list">
+
+    <article class="lesson-card">
+      <details>
+        <summary>
+          <span class="lesson-number">01</span>
+          <span>Իրական թվեր</span>
+        </summary>
+        <div class="lesson-content">
+          <h3>Ի՞նչ են իրական թվերը</h3>
+          <p>
+            Իրական թվերի բազմությունը ներառում է բոլոր այն թվերը,
+            որոնք կարելի է պատկերել թվային ուղղի վրա։ Իրական թվերը
+            բաժանվում են ռացիոնալ և իռացիոնալ թվերի։
+          </p>
+
+          <h4>Ռացիոնալ թվեր</h4>
+          <p>
+            Ռացիոնալ է այն թիվը, որը կարելի է ներկայացնել երկու
+            ամբողջ թվերի հարաբերությամբ՝ m/n, որտեղ n ≠ 0։
+            Օրինակներ են՝ 3, -2/5, 0.75 և 0։
+          </p>
+
+          <h4>Իռացիոնալ թվեր</h4>
+          <p>
+            Իռացիոնալ թվերը չեն կարող ներկայացվել երկու ամբողջ
+            թվերի հարաբերությամբ։ Դրանց տասնորդական գրառումն
+            անվերջ է և ոչ պարբերական։ Օրինակներ են՝ √2, √3 և π։
+          </p>
+
+          <div class="formula-box">
+            Իրական թվերի բազմությունը՝ ℝ = ℚ ∪ (իռացիոնալ թվեր)
+          </div>
+
+          <div class="example-box">
+            <strong>Լուծված օրինակ</strong>
+            <p>
+              0.75 = 75/100 = 3/4, հետևաբար 0.75-ը ռացիոնալ թիվ է։
+              Իսկ √2-ը իռացիոնալ թիվ է։
+            </p>
+          </div>
+
+          <div class="task-box">
+            <h4>Ինքնուրույն առաջադրանք</h4>
+            <p>
+              Հետևյալ թվերից որոշիր, թե որոնք են ռացիոնալ՝
+              7/3, √9, √5, π։
+            </p>
+            <label for="answer1">Գրիր ռացիոնալ թվերը՝ ստորակետով բաժանելով։</label>
+            <input id="answer1" class="answer-input" placeholder="Օրինակ՝ 7/3, 3">
+            <button class="check-button" data-task="1">Ստուգել պատասխանը</button>
+            <p class="feedback" id="feedback1" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="lesson-card">
+      <details>
+        <summary>
+          <span class="lesson-number">02</span>
+          <span>Աստիճաններ և դրանց հատկությունները</span>
+        </summary>
+        <div class="lesson-content">
+          <h3>Աստիճանի հասկացությունը</h3>
+          <p>
+            aⁿ արտահայտությունը նշանակում է, որ a թիվը բազմապատկվում
+            է ինքն իրենով n անգամ, երբ n-ը դրական ամբողջ թիվ է։
+            a-ն կոչվում է աստիճանի հիմք, իսկ n-ը՝ ցուցիչ։
+          </p>
+
+          <h4>Աստիճանների հիմնական հատկությունները</h4>
+          <div class="formula-box">
+            aᵐ · aⁿ = aᵐ⁺ⁿ<br>
+            aᵐ / aⁿ = aᵐ⁻ⁿ, a ≠ 0<br>
+            (aᵐ)ⁿ = aᵐⁿ<br>
+            (ab)ⁿ = aⁿbⁿ<br>
+            a⁰ = 1, a ≠ 0<br>
+            a⁻ⁿ = 1/aⁿ, a ≠ 0
+          </div>
+
+          <div class="example-box">
+            <strong>Լուծված օրինակ</strong>
+            <p>
+              2³ · 2² = 2³⁺² = 2⁵ = 32։
+              Նույն հիմքով աստիճանները բազմապատկելիս ցուցիչները գումարվում են։
+            </p>
+          </div>
+
+          <div class="task-box">
+            <h4>Ինքնուրույն առաջադրանք</h4>
+            <p>Հաշվիր՝ 3² · 3³։</p>
+            <label for="answer2">Պատասխան</label>
+            <input id="answer2" class="answer-input" placeholder="Մուտքագրիր թիվը">
+            <button class="check-button" data-task="2">Ստուգել պատասխանը</button>
+            <p class="feedback" id="feedback2" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="lesson-card">
+      <details>
+        <summary>
+          <span class="lesson-number">03</span>
+          <span>Ֆունկցիայի հասկացությունը</span>
+        </summary>
+        <div class="lesson-content">
+          <h3>Ի՞նչ է ֆունկցիան</h3>
+          <p>
+            Ֆունկցիան այն համապատասխանությունն է, որի դեպքում
+            որոշման տիրույթի յուրաքանչյուր x արժեքին համապատասխանում
+            է արժեքների տիրույթի ճիշտ մեկ y արժեք։
+          </p>
+
+          <div class="formula-box">y = f(x)</div>
+
+          <p>
+            x-ը անկախ փոփոխականն է, իսկ y-ը՝ կախյալ փոփոխականը։
+            f-ը ցույց է տալիս դրանց միջև սահմանված համապատասխանությունը։
+          </p>
+
+          <h4>Ֆունկցիայի արժեքի հաշվում</h4>
+          <p>
+            Ֆունկցիայի արժեքը գտնելու համար x-ի փոխարեն տեղադրում
+            ենք տրված թիվը և կատարում համապատասխան գործողությունները։
+          </p>
+
+          <div class="example-box">
+            <strong>Լուծված օրինակ</strong>
+            <p>
+              Եթե f(x) = 2x + 3, ապա f(2) = 2 · 2 + 3 = 7։
+            </p>
+          </div>
+
+          <div class="task-box">
+            <h4>Ինքնուրույն առաջադրանք</h4>
+            <p>Եթե f(x) = 3x - 2, գտիր f(4)-ը։</p>
+            <label for="answer3">Պատասխան</label>
+            <input id="answer3" class="answer-input" placeholder="Մուտքագրիր թիվը">
+            <button class="check-button" data-task="3">Ստուգել պատասխանը</button>
+            <p class="feedback" id="feedback3" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="lesson-card">
+      <details>
+        <summary>
+          <span class="lesson-number">04</span>
+          <span>Ֆունկցիայի որոշման և արժեքների տիրույթներ</span>
+        </summary>
+        <div class="lesson-content">
+          <h3>Որոշման տիրույթ</h3>
+          <p>
+            Ֆունկցիայի որոշման տիրույթը բոլոր այն թույլատրելի x
+            արժեքների բազմությունն է, որոնց համար ֆունկցիան
+            սահմանված է։
+          </p>
+
+          <h4>Հիմնական սահմանափակումներ</h4>
+          <ul>
+            <li>Կոտորակի հայտարարը չի կարող հավասար լինել զրոյի։</li>
+            <li>Իրական թվերի բազմությունում զույգ աստիճանի արմատի տակ գտնվող արտահայտությունը պետք է լինի ոչ բացասական։</li>
+            <li>Լոգարիթմի արգումենտը պետք է լինի դրական։</li>
+          </ul>
+
+          <div class="example-box">
+            <strong>Օրինակ 1.</strong>
+            <p>
+              f(x) = 1/(x - 4) ֆունկցիայի դեպքում x - 4 ≠ 0,
+              հետևաբար x ≠ 4։
+            </p>
+          </div>
+
+          <div class="example-box">
+            <strong>Օրինակ 2.</strong>
+            <p>
+              g(x) = √(x - 2) ֆունկցիայի դեպքում x - 2 ≥ 0,
+              հետևաբար x ≥ 2։
+            </p>
+          </div>
+
+          <div class="task-box">
+            <h4>Ինքնուրույն առաջադրանք</h4>
+            <p>Գտիր f(x) = 1/(x + 5) ֆունկցիայի համար բացառվող x արժեքը։</p>
+            <label for="answer4">Պատասխան</label>
+            <input id="answer4" class="answer-input" placeholder="Մուտքագրիր թիվը">
+            <button class="check-button" data-task="4">Ստուգել պատասխանը</button>
+            <p class="feedback" id="feedback4" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="lesson-card">
+      <details>
+        <summary>
+          <span class="lesson-number">05</span>
+          <span>Գծային ֆունկցիա</span>
+        </summary>
+        <div class="lesson-content">
+          <h3>Գծային ֆունկցիայի հատկությունները</h3>
+          <p>
+            Գծային ֆունկցիան տրվում է y = kx + b բանաձևով,
+            որտեղ k-ն և b-ն հաստատուն թվեր են։
+            Գծային ֆունկցիայի գրաֆիկը ուղիղ գիծ է։
+          </p>
+
+          <div class="formula-box">
+            y = kx + b
+          </div>
+
+          <p>
+            k գործակիցը որոշում է ուղիղի թեքությունը։
+            Եթե k > 0, ֆունկցիան աճող է, եթե k < 0՝ նվազող։
+            Եթե k = 0, ֆունկցիան հաստատուն է։
+          </p>
+
+          <p>
+            b-ն ցույց է տալիս, թե գրաֆիկը որտեղ է հատում
+            y առանցքը։ Հատման կետն է (0, b)։
+          </p>
+
+          <div class="example-box">
+            <strong>Լուծված օրինակ</strong>
+            <p>
+              y = 2x + 1 ֆունկցիայի դեպքում x = 0 արժեքին
+              համապատասխանում է y = 1, իսկ x = 2 արժեքին՝ y = 5։
+            </p>
+          </div>
+
+          <div class="task-box">
+            <h4>Ինքնուրույն առաջադրանք</h4>
+            <p>Եթե y = 4x - 3, գտիր y-ը, երբ x = 2։</p>
+            <label for="answer5">Պատասխան</label>
+            <input id="answer5" class="answer-input" placeholder="Մուտքագրիր թիվը">
+            <button class="check-button" data-task="5">Ստուգել պատասխանը</button>
+            <p class="feedback" id="feedback5" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="lesson-card">
+      <details>
+        <summary>
+          <span class="lesson-number">06</span>
+          <span>Քառակուսային ֆունկցիա</span>
+        </summary>
+        <div class="lesson-content">
+          <h3>Քառակուսային ֆունկցիայի հատկությունները</h3>
+          <p>
+            Քառակուսային ֆունկցիան ունի y = ax² + bx + c տեսքը,
+            որտեղ a-ն, b-ն և c-ն հաստատուն թվեր են, իսկ a ≠ 0։
+            Նրա գրաֆիկը պարաբոլ է։
+          </p>
+
+          <div class="formula-box">
+            D = b² - 4ac<br>
+            x₁,₂ = (-b ± √D)/(2a)<br>
+            xգ = -b/(2a)<br>
+            yգ = f(xգ)
+          </div>
+
+          <p>
+            D-ն կոչվում է տարբերիչ։ Եթե D > 0, հավասարումն ունի
+            երկու տարբեր իրական արմատ, եթե D = 0՝ մեկ կրկնակի
+            իրական արմատ, իսկ եթե D < 0՝ իրական արմատներ չունի։
+          </p>
+
+          <p>
+            Եթե a > 0, պարաբոլի ճյուղերն ուղղված են դեպի վեր,
+            իսկ եթե a < 0՝ դեպի վար։
+          </p>
+
+          <div class="example-box">
+            <strong>Լուծված օրինակ</strong>
+            <p>
+              x² - 5x + 6 = 0 հավասարման համար՝
+              D = 25 - 24 = 1։
+              Ուստի x₁ = 2, x₂ = 3։
+            </p>
+          </div>
+
+          <div class="task-box">
+            <h4>Ինքնուրույն առաջադրանք</h4>
+            <p>Գտիր x² - 5x + 6 = 0 հավասարման փոքր արմատը։</p>
+            <label for="answer6">Պատասխան</label>
+            <input id="answer6" class="answer-input" placeholder="Մուտքագրիր թիվը">
+            <button class="check-button" data-task="6">Ստուգել պատասխանը</button>
+            <p class="feedback" id="feedback6" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="lesson-card">
+      <details>
+        <summary>
+          <span class="lesson-number">07</span>
+          <span>Ֆունկցիայի գրաֆիկ և հատկություններ</span>
+        </summary>
+        <div class="lesson-content">
+          <h3>Ֆունկցիայի գրաֆիկ</h3>
+          <p>
+            Ֆունկցիայի գրաֆիկը կոորդինատային հարթության այն կետերի
+            բազմությունն է, որոնց կոորդինատները բավարարում են
+            y = f(x) հավասարմանը։
+          </p>
+
+          <h4>Գրաֆիկի միջոցով ուսումնասիրվող հատկությունները</h4>
+          <ul>
+            <li>Ֆունկցիայի զրոներ՝ այն x արժեքները, որոնց դեպքում f(x) = 0։</li>
+            <li>Դրականության և բացասականության միջակայքեր։</li>
+            <li>Աճման և նվազման միջակայքեր։</li>
+            <li>Մեծագույն և փոքրագույն արժեքներ։</li>
+            <li>Գրաֆիկի հատումները կոորդինատային առանցքների հետ։</li>
+          </ul>
+
+          <div class="example-box">
+            <strong>Լուծված օրինակ</strong>
+            <p>
+              y = x² ֆունկցիայի գրաֆիկը պարաբոլ է։
+              Նրա գագաթը (0, 0) կետն է, իսկ արժեքների տիրույթը՝
+              [0, +∞)։
+            </p>
+          </div>
+
+          <div class="task-box">
+            <h4>Ինքնուրույն առաջադրանք</h4>
+            <p>Ո՞րն է y = x² ֆունկցիայի փոքրագույն արժեքը։</p>
+            <label for="answer7">Պատասխան</label>
+            <input id="answer7" class="answer-input" placeholder="Մուտքագրիր թիվը">
+            <button class="check-button" data-task="7">Ստուգել պատասխանը</button>
+            <p class="feedback" id="feedback7" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </article>
+
+  </div>
+</section>
+
+<!-- ԳՐԱՖԻԿՆԵՐԻ ԼԱԲՈՐԱՏՈՐԻԱ -->
+<section id="graph-lab" class="section graph-section">
+  <div class="section-heading">
+    <span class="eyebrow">ՓՈՐՁԱՐԿԻՐ ԵՎ ՈՒՍՈՒՄՆԱՍԻՐԻՐ</span>
+    <h2>Գրաֆիկների լաբորատորիա</h2>
+    <p>
+      Ընտրիր առաջարկվող ֆունկցիաներից մեկը և ուսումնասիրիր
+      դրա գրաֆիկը կոորդինատային հարթության վրա։
+    </p>
+  </div>
+
+  <div class="graph-panel">
+    <div class="graph-tools">
+      <label for="functionSelect">Ընտրիր ֆունկցիայի տեսակը</label>
+
+      <select id="functionSelect">
+        <option value="x">Գծային ֆունկցիա — y = x</option>
+        <option value="2*x+1">Գծային ֆունկցիա — y = 2x + 1</option>
+        <option value="x^2">Քառակուսային ֆունկցիա — y = x²</option>
+        <option value="x^2-4">Քառակուսային ֆունկցիա — y = x² - 4</option>
+        <option value="sqrt(x)">Արմատային ֆունկցիա — y = √x</option>
+        <option value="abs(x)">Մոդուլային ֆունկցիա — y = |x|</option>
+        <option value="1/x">Հակադարձ համեմատական — y = 1/x</option>
+        <option value="sin(x)">Սինուսային ֆունկցիա — y = sin(x)</option>
+        <option value="cos(x)">Կոսինուսային ֆունկցիա — y = cos(x)</option>
+      </select>
+
+      <label for="xMin">x-ի նվազագույն արժեքը</label>
+      <input id="xMin" type="number" value="-5">
+
+      <label for="xMax">x-ի առավելագույն արժեքը</label>
+      <input id="xMax" type="number" value="5">
+
+      <button class="primary-button" id="plotButton">
+        Կառուցել գրաֆիկը
+      </button>
+
+      <p class="graph-message" id="graphMessage" aria-live="polite"></p>
+      <p class="input-hint">
+        Եռանկյունաչափական ֆունկցիաներում անկյունները տրված են ռադիաններով։
+      </p>
+    </div>
+
+    <div class="graph-display">
+      <canvas id="functionCanvas" aria-label="Ֆունկցիայի գրաֆիկ"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ՃԱՆԱՊԱՐՀՆԵՐԻ ՕՊՏԻՄԱԼԱՑՈՒՄ -->
+<section id="research" class="section">
+  <div class="section-heading">
+    <span class="eyebrow">ՄԵՐ ՀԵՏԱԶՈՏՈՒԹՅՈՒՆԸ</span>
+    <h2>Ճանապարհների օպտիմալացում</h2>
+    <p>Մաթեմատիկական հաշվարկների կիրառումը տրանսպորտային համակարգի ուսումնասիրության մեջ։</p>
+  </div>
+
+  <div class="research-panel">
+    <div class="research-text">
+      <p>
+        Այս բաժնում ներկայացված է մեր հետազոտության հիմնական մասը՝
+        Երևանի ճանապարհային համակարգի ուսումնասիրությունից մինչև
+        մաթեմատիկական հաշվարկների և օպտիմալ լուծումների որոնում։
+        Մենք ճանապարհային ցանցը դիտարկում ենք որպես մաթեմատիկական
+        մոդել՝ փորձելով հասկանալ, թե ինչպես կարելի է համեմատել
+        երթուղիները, նվազեցնել ճանապարհին ծախսվող ժամանակը և
+        գտնել առավել արդյունավետ տարբերակներ։
+      </p>
+
+      <h3>Հետազոտության ընթացքում անդրադառնում ենք՝</h3>
+      <ul>
+        <li>Երևանի ճանապարհային ցանցի կառուցվածքին և դրա մաթեմատիկական ներկայացմանը։</li>
+        <li>Տարբեր երթուղիների համեմատությանն ու արդյունավետության գնահատմանը։</li>
+        <li>Գծային և քառակուսային ֆունկցիաների, հավասարումների համակարգերի կիրառմանը։</li>
+        <li>Ճանապարհին ծախսվող ժամանակի և հնարավոր խնայողության հաշվարկներին։</li>
+        <li>Ստացված արդյունքների ներկայացմանն ու վերլուծությանը։</li>
+        <li>Տրանսպորտային համակարգի բարելավման հնարավոր առաջարկներին։</li>
+      </ul>
+
+      <p>
+        Մեր հետազոտության առանցքում մեկ գաղափար է՝ ճանապարհային
+        խնդիրներին մոտենալ ոչ թե ենթադրություններով, այլ
+        հաշվարկներով և հիմնավորված լուծումներով։ Մենք հավատում ենք,
+        որ մաթեմատիկան կարող է դառնալ այն կամուրջը, որը քաղաքային
+        խնդիրները կապում է ավելի խելացի ապագայի հետ։
+      </p>
+
+      <strong class="quote">
+        «Յուրաքանչյուր երթուղի խնդիր է, յուրաքանչյուր հաշվարկ՝ հնարավոր լուծում»։
+      </strong>
+    </div>
+  </div>
+</section>
+
+<!-- ՆԱԽԱԳԾԵՐ -->
+<section id="projects" class="section">
+  <div class="section-heading">
+    <span class="eyebrow">ՄԵՐ ԳԱՂԱՓԱՐՆԵՐԸ</span>
+    <h2>Մեր նախագծերը</h2>
+    <p>Հինգ նախագիծ՝ նվիրված Երևանի տրանսպորտային և լոգիստիկ խնդիրներին։</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <article class="project-card">
+      <div class="project-icon">🚚</div>
+      <h3>Երևանի խելացի առաքում</h3>
+      <p>Առաքման երթուղիների արդյունավետ կազմակերպում և ժամանակի խնայողություն։</p>
+      <a href="https://yerevan-smart-delivery.oneapp.dev/" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+      <div class="qr-code" data-url="https://yerevan-smart-delivery.oneapp.dev/"></div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-icon">⏱️</div>
+      <h3>Լոգիստիկայի ժամանակի մեքենա</h3>
+      <p>Լոգիստիկ գործընթացների ժամանակային ուսումնասիրություն և համեմատություն։</p>
+      <a href="https://logistics-time-machine.oneapp.dev/" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+      <div class="qr-code" data-url="https://logistics-time-machine.oneapp.dev/"></div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-icon">📍</div>
+      <h3>Երևանի կենտրոնի երթուղիների օպտիմալացում</h3>
+      <p>Երթուղիների համեմատություն և արդյունավետ տարբերակների որոնում։</p>
+      <a href="https://routeopt-revegvkg.manus.space/?locale=en" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+      <div class="qr-code" data-url="https://routeopt-revegvkg.manus.space/?locale=en"></div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-icon">⚡</div>
+      <h3>Yerevan E-Charge AI</h3>
+      <p>Էլեկտրական մեքենաների լիցքավորման համակարգի գաղափար։</p>
+      <a href="https://yerevan-e-charge-ai.oneapp.dev/" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+      <div class="qr-code" data-url="https://yerevan-e-charge-ai.oneapp.dev/"></div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-icon">🚦</div>
+      <h3>Smart Traffic AI</h3>
+      <p>Տրանսպորտային հոսքերի և լուսացույցների խելացի կառավարման գաղափար։</p>
+      <a href="https://smart-traffic-ai.oneapp.dev/" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+      <div class="qr-code" data-url="https://smart-traffic-ai.oneapp.dev/"></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ՄԵՐ ՄԱՍԻՆ -->
+<section id="about" class="section">
+  <div class="section-heading">
+    <span class="eyebrow">ՄԵՐ ԹԻՄԸ</span>
+    <h2>Մեր մասին</h2>
+  </div>
+
+  <div class="about-panel">
+    <p>
+      Մենք մի խումբ ենք, որը հավատում է, որ մաթեմատիկան կարող է
+      ավելին լինել, քան պարզապես թվեր ու բանաձևեր։ Մեզ միավորել է
+      հետաքրքրությունը՝ ուսումնասիրելու իրական խնդիրները, գտնելու
+      դրանց տրամաբանական լուծումները և նորովի դիտարկելու մեզ
+      շրջապատող աշխարհը։
+    </p>
+
+    <p>
+      Մեր նախագծի միջոցով փորձում ենք բացահայտել, թե ինչպես կարող են
+      գիտելիքը, հետազոտությունը և ստեղծագործ մտածողությունը միավորվել՝
+      ավելի արդյունավետ ու խելացի ապագա պատկերացնելու համար։
+    </p>
+
+    <strong>«Մտածում ենք խելացի, հաշվարկում ճշգրիտ, կառուցում ապագան»։</strong>
+  </div>
+
+  <h3 class="subheading">Մեր թիմը</h3>
+
+  <div class="team-grid">
+    <article class="team-card">
+      <img src="https://i.postimg.cc/V668XFN2/IMG-3178.jpg" alt="Աշխեն Հարությունյան" loading="lazy">
+      <h3>Աշխեն Հարությունյան</h3>
+      <p>Նախագծի ղեկավար</p>
+    </article>
+
+    <article class="team-card">
+      <img src="https://i.postimg.cc/xjpZ4zjr/IMG-6278.jpg" alt="Սոֆի Մարգարյան" loading="lazy">
+      <h3>Սոֆի Մարգարյան</h3>
+      <p>Աշակերտ</p>
+    </article>
+
+    <article class="team-card">
+      <img src="https://i.postimg.cc/rw7YxbNF/IMG-3367.jpg" alt="Էլեն Մարդանյան" loading="lazy">
+      <h3>Էլեն Մարդանյան</h3>
+      <p>Աշակերտ</p>
+    </article>
+  </div>
+
+  <div class="school-panel">
+    <div class="school-text">
+      <span class="eyebrow">ԿՐԹԱԿԱՆ ՀԱՍՏԱՏՈՒԹՅՈՒՆ</span>
+      <h2>Վանաձորի Ա. Խլղաթյանի անվան №18 միջնակարգ դպրոց</h2>
+
+      <p>
+        Վանաձորի թիվ 18 դպրոցը հիմնադրվել է 1930 թվականին։
+        1945-1946 ուսումնական տարում կրթօջախը ստացել է միջնակարգ
+        դպրոցի կարգավիճակ։ 1993 թվականի ապրիլի 16-ին դպրոցը
+        վերանվանվել է և կրում է իր նախկին վաստակաշատ ուսուցիչ
+        Ազատ Հովհաննեսի Խլղաթյանի անունը։ 1998 թվականին
+        միավորվել են Վանաձորի թիվ 14 և թիվ 18 դպրոցները։
+      </p>
+
+      <p>
+        Համաձայն ՀՀ կրթության և գիտության նախարարի՝ 2011 թվականի
+        հուլիսի 15-ին տրված լիցենզիաների՝ դպրոցն իրավունք ունի
+        իրականացնելու տարրական ընդհանուր, հիմնական ընդհանուր և
+        միջնակարգ (լրիվ) ընդհանուր կրթական ծրագրեր։
+      </p>
+
+      <p>
+        Դպրոցում իրականացվում է նաև ներառական կրթություն՝
+        ապահովելով կրթության հավասար հնարավորություններ բոլոր
+        սովորողների համար։ Բացի այդ, դպրոցում գործում է նաև
+        ռուսերենով ուսուցում։
+      </p>
+
+      <a class="primary-button map-button"
+        target="_blank"
+        rel="noopener"
+        href="https://yandex.com/maps/?text=Vanadzor%20Yerevanyan%20highway%20151">
+        Դիտել դպրոցի տեղադրությունը քարտեզում ↗
+      </a>
+
+      <p class="school-address">
+        <strong>Դպրոցի հասցեն՝</strong>
+        ՀՀ, քաղաք Վանաձոր, Երևանյան խճուղի 151։
+      </p>
+    </div>
+
+    <img class="school-image"
+      src="https://i.postimg.cc/sXkJQpty/3391A58C-EDE9-458D-B65C-C46521E5E7EF.png"
+      alt="Վանաձորի Ա. Խլղաթյանի անվան թիվ 18 դպրոց"
+      loading="lazy">
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <img class="site-logo"
+      src="https://i.postimg.cc/15DcYCdn/3A9AC779-F11E-42FB-854B-4973D66DD160.png"
+      alt="OPTIMATH">
+    <strong>OPTIMATH</strong>
+  </div>
+
+  <p>Մտածում ենք խելացի, հաշվարկում ճշգրիտ, կառուցում ապագան։</p>
+  <p>Կայքի հեղինակ՝ Սոֆի Մարգարյան</p>
+  <small>© <span id="year"></span> OPTIMATH</small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
