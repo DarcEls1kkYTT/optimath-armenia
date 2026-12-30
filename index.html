@@ -843,6 +843,17 @@ max-height: 260px;
 flex-direction: column;
 text-align: center;
 }
+/* Բանաձևերի հարմարեցում հեռախոսների համար՝ առանց desktop տեսքի փոփոխության */
+.formula-box {
+max-width: 100%;
+box-sizing: border-box;
+overflow-x: auto;
+overflow-y: hidden;
+-webkit-overflow-scrolling: touch;
+}
+.formula-box mjx-container[display="true"] {
+max-width: 100%;
+}
 }
 @media (max-width: 380px) {
 .team-grid {
