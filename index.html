@@ -852,7 +852,11 @@ overflow-y: hidden;
 -webkit-overflow-scrolling: touch;
 }
 .formula-box mjx-container[display="true"] {
-max-width: 100%;
+display: inline-block !important;
+max-width: none !important;
+}
+.formula-box {
+text-align: center;
 }
 }
 @media (max-width: 380px) {
